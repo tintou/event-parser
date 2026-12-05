@@ -16,6 +16,7 @@ const mockLogger = {
     warning: mock.fn(async () => {}),
 };
 const mockConvertUrlToBase64 = mock.fn(async () => ({ base64: 'mockbase64', extension: 'jpg', type: 'image/jpg' }));
+const mockFetchImageValidator = mock.fn(async () => null);
 const mockScrapWeb = mock.fn()
 const executeScrapWeb = mock.fn()
 const mockConvertBase64DataUrlToBase64 = mock.fn()
@@ -95,6 +96,7 @@ mock.module('../models/ImportedEvent.mjs', {
 mock.module('../libs/parsers/web-parsers/utils/utils.mjs', {
     exports: {
         convertUrlToBase64: mockConvertUrlToBase64,
+        fetchImageValidator: mockFetchImageValidator,
         isStringUrl: () => null,
         isValidUrl,
         extractAddressParts: () => null,

@@ -14,6 +14,16 @@ export const fetchData = async url => {
     }
 }
 
+export const fetchImageValidator = async url => {
+    try {
+        const response = await fetch(url, { method: 'HEAD' })
+        if (!response.ok) return null
+        return response.headers.get('etag') || response.headers.get('last-modified') || null
+    } catch (error) {
+        return null
+    }
+}
+
 export const convertUrlToBase64 = async url => { 
     
     const response = await fetchData(url)
